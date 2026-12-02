@@ -1,0 +1,9 @@
+# Local browser tooling used during development
+.dev/
+node_modules/
+
+# Release bundles and OS/editor noise
+*.zip
+.DS_Store
+Thumbs.db
+*.log
