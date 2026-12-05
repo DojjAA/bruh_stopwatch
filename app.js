@@ -366,8 +366,8 @@
     const label = running ? "Pause" : hasProgress() ? "Resume" : "Start";
 
     setText(dom.startLabel, label);
-    dom.iconPlay.hidden = running;
-    dom.iconPause.hidden = !running;
+    dom.iconPlay.toggleAttribute("hidden", running);
+    dom.iconPause.toggleAttribute("hidden", !running);
     dom.startBtn.setAttribute(
       "aria-label",
       running ? "Pause stopwatch" : hasProgress() ? "Resume stopwatch" : "Start stopwatch"
