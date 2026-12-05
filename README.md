@@ -1,178 +1,111 @@
 # Time Studies
 
-A small collection of local-first interfaces for keeping time. **Splitline** is the original field stopwatch and lap log. The four new studies take the idea elsewhere: light across a day, effort in intervals, the overlap between distant time zones, and a week spent by hand.
+Five complete interface styles for the same precise stopwatch. **Splitline** is the original field stopwatch; **Meridian**, **Fugue**, **Confluence**, and **Ledger** are four new layouts with their own palettes, typography, and control positions. All five share the same full feature set.
 
-Everything is a zero-build static site. No accounts, no backend, no analytics, no third-party requests. Each interface is self-contained and works from the same folder.
-
-[Open the Time Studies collection](studies.html)
-
-![The Time Studies collection index](docs/preview-studies.png)
-
-## The collection
-
-| # | Study | Idea | Open |
-| --- | --- | --- | --- |
-| 01 | **Splitline** | A precise field stopwatch with lap splits, notes, and a CSV record. | [index.html](index.html) |
-| 02 | **Meridian** | A live solar almanac: sunrise, first light, golden hour, sunset, dusk. | [meridian.html](meridian.html) |
-| 03 | **Fugue** | An interval score for effort and rest, with editable parts and audio cues. | [fugue.html](fugue.html) |
-| 04 | **Confluence** | A 24-hour meeting table for several cities, with a movable overlap window. | [confluence.html](confluence.html) |
-| 05 | **Ledger** | A weekly allowance of hours, allocated line by line on a paper receipt. | [ledger.html](ledger.html) |
-
-The collection entry point is [studies.html](studies.html). It is also linked from the Splitline masthead and footer.
+Switch styles with the five small buttons fixed at the bottom of every page. The running clock, laps, notes, and saved state travel with you between styles. The same `app.js` engine runs every interface, so the feature set — including keyboard shortcuts, export, lap notes, recovery, and reset confirmation — is identical everywhere.
 
 ![Meridian, Fugue, Confluence, and Ledger](docs/preview-four-studies.jpg)
 
-## The four new studies
+## Open a style
 
-### 02 · Meridian — daylight, plotted
+| # | Style | Character | Open |
+| --- | --- | --- | --- |
+| 01 | **Splitline** | Warm drafting paper, rules, a field ledger, and the original split-page stopwatch. | [index.html](index.html) |
+| 02 | **Meridian** | Deep pine and marigold; an Instrument Serif sky, a low arc, and a bottom control rail. | [meridian.html](meridian.html) |
+| 03 | **Fugue** | Cream, black, and signal lime; an off-centre score with a tall black lap panel. | [fugue.html](fugue.html) |
+| 04 | **Confluence** | Oxblood, mineral green, and saffron; a timetable of laps and controls in the headline panel. | [confluence.html](confluence.html) |
+| 05 | **Ledger** | Espresso, oat paper, and coral; a hand-kept receipt with a large Fraunces clock. | [ledger.html](ledger.html) |
 
-Meridian is an almanac rather than a timer. Choose one of 20 cities and any day; it draws the sun's actual altitude across that local day and reports sunrise, solar noon, golden hour, sunset, civil dusk, and the length of the day. A live countdown points to the next change of light, and an optional chime can sound while the page stays open. The palette is deep pine, chalk, and warm marigold; the interface is a panoramic arc with its controls on the bottom rail.
+The individual previews are available in `docs/`: [Meridian](docs/preview-meridian.png), [Fugue](docs/preview-fugue.png), [Confluence](docs/preview-confluence.png), and [Ledger](docs/preview-ledger.png).
 
-Solar events are calculated in the browser from the city coordinates. This is an approximate almanac, not a navigation instrument.
+## One stopwatch, five faces
 
-### 03 · Fugue — an interval score
+Every style uses the same stopwatch engine and includes:
 
-Fugue turns interval training into a printed score. The current movement owns the left page; the right page is a vertical list of parts that can be jumped into directly. Choose one of three scores or compose your own with work, rest, rounds, preparation, and cool-down. Start, pause, skip, and reset sit in a deliberately off-centre transport block rather than a centred control cluster. Audio cues are optional.
-
-The palette is warm paper, absolute black, and signal lime. The score strip is a working timeline: completed parts fade, the current part fills, and its own progress runs along the bottom edge.
-
-### 04 · Confluence — a good hour for everyone
-
-Confluence is a meeting planner, not a clock. Build a table of up to six places; a shared meeting window is chosen by stepping through the day, tapping any hour band, or asking it to find the overlap. Every city shows its local time and day shift, and the table's colour bands show working hours, waking hours, and night at a glance. A copyable brief records the meeting in every place.
-
-The layout is a globe-spanning departure board: oxblood title block, pale mineral table, and a saffron meeting band. Controls live in the upper-right readout rather than in a card stack.
-
-### 05 · Ledger — the week has a shape
-
-Ledger is a weekly time budget. Give the week an allowance, name the things that should own some of it, and watch the unclaimed hours change. Lines can be renamed, trimmed by half-hours, added, or cleared. The account persists in local storage; the copyable receipt is a plain-text record.
-
-The interface is a printed time receipt — deep umber, oat paper, a torn top and bottom edge, a barcode, and a receipt footer. The enormous remaining figure lives outside the paper, so the budget and its record read as two different objects.
-
-## Study 01 · Splitline
-
-A field stopwatch and lap notebook for the browser. Time an interval, capture each split, write down what happened, and keep the record on your own device.
-
-![Splitline desktop interface](docs/preview-desktop.png)
-
-- **A precision stopwatch** with start, pause, resume, and reset.
-- **Lap capture** with lap time, difference from the previous lap, total elapsed time, and the local clock time at capture.
+- **Precision timing** with start, pause, resume, and reset.
+- **Lap recording** with lap time, difference from the previous lap, total elapsed time, and the local clock reading at capture.
 - **A note for every lap**, plus a session-wide notes area.
-- **A fastest-lap marker**, and non-colour-only faster/slower labels.
-- **Local autosave** for the timer, laps, and notes.
-- **CSV export and copy-as-text**, including notes.
-- **A live local clock** in the device time zone.
-- **Keyboard control** with an off switch, visible focus states, reduced-motion support, and responsive layouts.
-- **Self-hosted fonts**, no font CDN or API.
+- **Fastest-lap marking** and explicit faster/slower/even labels that do not rely on colour alone.
+- **Live local clock** and a minute progress rule.
+- **Local autosave.** The running clock, laps, and notes return if the page is reloaded.
+- **CSV export and copy-as-text**, including every note.
+- **Keyboard control** with an on/off switch: `Space` start/pause, `L` lap, `R` reset.
+- **A reset confirmation** with a native dialog.
+- **Accessible focus states**, reduced-motion support, and responsive layouts down to small phones.
 
-<img src="docs/preview-mobile.png" alt="Splitline mobile interface" width="340">
+The controls move deliberately between styles: Splitline uses a horizontal control row, Meridian a bottom rail, Fugue an oversized left-hand start block, Confluence a compact top-right control strip, and Ledger a vertical set of receipt-like actions. The functionality is identical.
 
-### Splitline keyboard shortcuts
+## Style switcher and saved state
 
-| Key | Action |
-| --- | --- |
-| `Space` | Start / pause / resume |
-| `L` | Record a lap while running |
-| `R` | Open the reset confirmation |
-| `Esc` | Close the reset dialog |
+All five pages use the same storage keys. Switching style is a normal page navigation, and the state is flushed on `pagehide`, so a running watch returns on the next style with the elapsed time, laps, and notes intact. The five style buttons use `aria-current="page"` for the active style.
 
-Single-key shortcuts can be turned off with the **Keys on/off** control in the footer. That preference is remembered separately from the session.
+- `splitline.session.v1` — the shared session, laps, and notes.
+- `splitline.prefs.v1` — the keyboard shortcut preference.
+
+Nothing is sent to a server. The pages make no third-party requests. Clipboard actions use the Clipboard API with a selection-based fallback.
 
 ## Host it on a static host
 
-You only need the files in this folder. There is no build command and no package install. All asset paths are relative, so the site works from a repository subfolder, a user site, or a plain folder.
+There is no build step and no package install. All paths are relative.
 
-### GitHub Pages, from the website
+1. Upload `index.html`, `meridian.html`, `fugue.html`, `confluence.html`, `ledger.html`, the CSS and JS files at the folder root, `assets/`, `.nojekyll`, and optionally this README and `docs/`.
+2. Keep the `assets/` folder intact; the fonts and favicon live there.
+3. On GitHub Pages, open **Settings → Pages**, choose **Deploy from a branch**, select `main` and **/(root)**, then save.
 
-1. Create a new public repository. GitHub Pages is free for public repositories.
-2. Choose **Add file → Upload files**, then upload `index.html`, `studies.html`, `meridian.html`, `fugue.html`, `confluence.html`, `ledger.html`, the matching CSS and JS files, `assets/`, `LICENSE`, and optionally this README, `.nojekyll`, and `docs/`. Keep the `assets/` folder structure intact.
-3. Commit to the `main` branch.
-4. In the repository, open **Settings → Pages**.
-5. Under **Build and deployment**, choose **Deploy from a branch**.
-6. Select the `main` branch and the **/(root)** folder, then save.
-
-Your site will be live at:
-
-```text
-https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/
-```
-
-The collection lives at `/studies.html`; the original stopwatch lives at `/`.
+The site will live at `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/`. The original Splitline style is at `/`, and the other styles are at their matching `.html` paths.
 
 ### Run it locally
 
-Serve the folder over HTTP so self-hosted fonts, clipboard access, and the dialogs behave the same way they do on a host:
+Serve the folder over HTTP so clipboard access and self-hosted fonts behave as they do on a host:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`. Opening the HTML files directly also works for most features, but some browsers restrict locally loaded webfonts and clipboard access from `file://` URLs.
+Then open `http://localhost:8000`. Opening the HTML files directly works for the timer in most browsers, but some block locally loaded webfonts or clipboard access from `file://` URLs.
 
 ## Project structure
 
 ```text
 .
-├── index.html            # Study 01 — Splitline
-├── studies.html          # Collection index
-├── meridian.html         # Study 02
-├── fugue.html            # Study 03
-├── confluence.html       # Study 04
-├── ledger.html           # Study 05
-├── styles.css            # Splitline styles
-├── studies.css           # Collection styles
-├── meridian.css
-├── fugue.css
-├── confluence.css
-├── ledger.css
-├── app.js                # Splitline logic
-├── meridian.js           # Solar calculations and almanac state
-├── fugue.js              # Interval engine and score editor
-├── confluence.js         # Time-zone comparison and meeting table
-├── ledger.js             # Weekly allowance and receipt state
+├── index.html            # 01 — Splitline
+├── meridian.html         # 02 — Meridian
+├── fugue.html            # 03 — Fugue
+├── confluence.html       # 04 — Confluence
+├── ledger.html           # 05 — Ledger
+├── styles.css            # Splitline's own layout
+├── meridian.css          # Meridian theme
+├── fugue.css             # Fugue theme
+├── confluence.css        # Confluence theme
+├── ledger.css            # Ledger theme
+├── watch.css             # Shared structure and functional styles
+├── watch-shell.js        # Shared markup for the four new styles
+├── dock.css              # Five-button style switcher
+├── app.js                # The one stopwatch engine used by every style
 ├── assets/
 │   ├── favicon.svg
 │   └── fonts/            # Self-hosted IBM Plex + five additional OFL faces
 ├── docs/                 # README preview images
-├── .nojekyll             # GitHub Pages
+├── .nojekyll
 ├── LICENSE
 └── README.md
 ```
 
+The four new pages contain a small shell and load `watch-shell.js` followed by the shared `app.js`. Splitline keeps its original page markup and styling while using the same engine and storage.
+
 ## Design notes
 
-The collection was built as four genuinely different interfaces, not four skins of a timer.
-
-- **No repeated shell.** Meridian puts its controls on a bottom rail under a panoramic sun arc. Fugue splits the page into a typographic stage and a black score strip. Confluence splits a title block from a 24-hour table and keeps its controls in the headline readout. Ledger puts a real-feeling receipt beside an oversized editorial number. None of them use a centred card with a circular dial.
-- **Palettes with a point of view.** Pine and marigold; paper, black, and signal lime; oxblood, sage, and saffron; espresso, oat, and coral. There are no stock purple-blue SaaS gradients, no glassmorphism, and no default rounded dashboard cards.
-- **Typography does real work.** Instrument Serif, Archivo Black, Bricolage Grotesque, and Fraunces each carry one study; DM Mono and IBM Plex Mono handle readings, labels, and fine print. All faces are self-hosted.
-- **Interaction follows the idea.** Meridian's primary object is a live sky, not a start button. Confluence's meeting band is moved by touching the table itself. Fugue's parts can be jumped into. Ledger's primary action is adding a *line*, not starting a clock.
-- **Accessibility is part of the build.** Every interactive control has a visible focus state and an accessible name; the timer and meeting readouts expose useful machine-readable labels; destructive actions confirm; reduced motion is honoured; dialogs use native `<dialog>` semantics.
-- **The numbers remain honest.** Tabular numerals are used wherever values change; every page distinguishes what is local, what is estimated, and what is saved.
-
-### Keyboard notes
-
-- **Splitline**: `Space`, `L`, and `R` as listed above.
-- **Fugue**: `Space` starts/pauses, `N` skips a part, `R` resets the score. Editing fields and open dialogs suppress single-key shortcuts.
-- **Meridian**: left/right arrow keys move the selected day.
-- **Confluence** and **Ledger**: all actions are native buttons, selects, and inputs and are fully keyboard reachable. In Confluence, the visible meeting bands are decorative; the stepper buttons provide the keyboard equivalent for moving the meeting.
-
-## Data and privacy
-
-- Everything is stored in `localStorage` on the device. No data is sent to a server. The pages make no third-party requests.
-- Storage keys:
-  - `splitline.session.v1` and `splitline.prefs.v1`
-  - `timestudies.meridian.v1`
-  - `timestudies.fugue.v1`
-  - `timestudies.confluence.v1`
-  - `timestudies.ledger.v1`
-- Clearing site data for the site deletes the saved settings, scores, and ledger.
-- If the browser blocks local storage, every interface still works for the current page; unsaved changes simply do not survive a reload. Splitline's save indicator reports the failure.
-- Clipboard actions use the Clipboard API with a selection-based fallback.
-- Meridian's chime is generated locally with the Web Audio API; it only sounds while the page is open and visible.
+- **One behaviour, five visual arguments.** Splitline is a ruled field notebook; Meridian a dark solar instrument; Fugue a loud printed score; Confluence a cool civic timetable; Ledger a warm paper receipt. The structural hierarchy changes rather than merely recolouring the same cards.
+- **Palettes with a point of view.** Warm paper and oxide red; pine and marigold; paper, black, and signal lime; oxblood, sage, and saffron; espresso, oat, and coral. There are no stock purple-blue SaaS gradients, glass panels, or rounded dashboard cards.
+- **Type carries the style.** IBM Plex, Instrument Serif, Archivo Black, Bricolage Grotesque, DM Mono, and Fraunces are self-hosted. The number displays, labels, and fine print stay tabular and legible.
+- **The controls are part of the composition.** Their positions change per style without changing the underlying function or keyboard shortcuts.
+- **Local by construction.** No account, analytics, font CDN, or network API. Everything needed to run the page lives in this folder.
 
 ## Browser support
 
-Intended for current Chrome, Edge, Firefox, and Safari. The collection uses `localStorage`, `Intl.DateTimeFormat` with IANA time zones, `requestAnimationFrame`, CSS custom properties, and modern layout primitives. Confluence and Fugue use the native `<dialog>` element when available, with a fallback. A browser with full IANA time-zone data is recommended for Confluence and Meridian.
+Intended for current Chrome, Edge, Firefox, and Safari. The app uses `localStorage`, `requestAnimationFrame`, `Intl.DateTimeFormat`, CSS custom properties, and modern layout primitives. The reset dialog uses the native `<dialog>` element when available and falls back to `window.confirm`. Clipboard copy also has a fallback.
+
+If a browser blocks local storage, the stopwatch still works for the current page; use **Export .csv** before closing.
 
 ## License and credits
 
@@ -180,12 +113,10 @@ Time Studies code is available under the [MIT License](LICENSE).
 
 **IBM Plex Mono** and **IBM Plex Sans** are © IBM Corp. and licensed under the [SIL Open Font License 1.1](assets/fonts/OFL.txt).
 
-The additional display and monospace faces are self-hosted and licensed under the SIL Open Font License 1.1. Their license files live in `assets/fonts/`:
+The additional faces are self-hosted and licensed under the SIL Open Font License 1.1. Their licence files live in `assets/fonts/`:
 
 - **Instrument Serif**
 - **Archivo Black**
 - **DM Mono**
 - **Bricolage Grotesque**
 - **Fraunces**
-
-All names, places, scores, and ledger entries in the studies are illustrative. Meridian's solar calculations are approximate and intended for everyday planning, not navigation or scientific use.

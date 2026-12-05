@@ -1,210 +1,36 @@
 <!doctype html>
-<html lang="en" data-phase="ready">
+<html lang="en" data-state="ready">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fugue — An interval score</title>
-  <meta name="description" content="A bright, precise interval sequencer for effort and rest. Build a score, follow the parts, and let the timer keep the measure.">
+  <title>Fugue — Field Stopwatch</title>
+  <meta name="description" content="The full field stopwatch in Fugue: an off-centre interval-score layout with laps, notes, CSV export, local saving, and keyboard control.">
   <meta name="theme-color" content="#ece8dc">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="watch.css">
   <link rel="stylesheet" href="fugue.css">
-  <script src="fugue.js" defer></script>
+  <link rel="stylesheet" href="dock.css">
 </head>
-<body>
-  <a class="skip-link" href="#transport">Skip to score controls</a>
+<body data-theme="fugue" data-app-name="Fugue" data-app-title="Fugue — Field Stopwatch" data-app-slug="fugue">
+  <div id="watch-root"></div>
 
-  <div class="page">
-    <header class="topbar">
-      <a class="brand" href="studies.html" aria-label="Fugue, return to Time Studies">
-        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false">
-          <rect x="1" y="1" width="26" height="26" stroke="currentColor" stroke-width="1.2"/>
-          <path d="M6 20V13M11 20V8M16 20v-5M21 20V5" stroke="currentColor" stroke-width="3"/>
-          <circle cx="21" cy="22.5" r="1.4" fill="currentColor"/>
-        </svg>
-        <span>Fugue</span>
-      </a>
-
-      <p class="topbar-note"><span>Time study 03</span> An interval score for effort &amp; rest</p>
-
-      <a class="index-link" href="studies.html">
-        <span>All studies</span>
-        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.3"/></svg>
-      </a>
-    </header>
-
-    <main class="board">
-      <section class="stage" aria-labelledby="phaseLabel">
-        <span class="ghost-number" aria-hidden="true">03</span>
-
-        <div class="stage-meta">
-          <p class="now-playing">
-            <span class="eyebrow">Now playing</span>
-            <strong id="scoreTitle">Six by forty</strong>
-          </p>
-          <p class="stage-status" id="statusLine" data-state="ready">
-            <span class="status-square" aria-hidden="true"></span>
-            <span id="statusText">Standing by</span>
-          </p>
-        </div>
-
-        <div class="hero">
-          <p class="eyebrow phase-hint" id="phaseHint">The score begins with</p>
-          <h1 class="phase" id="phaseLabel">Ready</h1>
-
-          <div class="timer-row" id="timerRegion" role="timer" aria-live="off" aria-label="Score ready. Total length 6 minutes 10 seconds.">
-            <p class="big-time" id="bigTime">06:10</p>
-            <div class="time-context">
-              <p class="eyebrow" id="timeLabel">Total score</p>
-              <p class="round-line" id="roundLine">6 rounds / 13 parts</p>
-            </div>
-          </div>
-
-          <p class="next-up" id="nextUp">Next / Prepare · 00:10</p>
-        </div>
-
-        <div class="progress-block">
-          <div class="progress-meta">
-            <span id="progressLabel">Not started</span>
-            <span id="elapsedLabel">Total 06:10</span>
-          </div>
-          <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Current part progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <span class="progress-fill" id="progressFill"></span>
-          </div>
-        </div>
-
-        <div class="transport" id="transport" tabindex="-1">
-          <button class="start-button" id="startBtn" type="button" aria-keyshortcuts="Space">
-            <span class="start-copy" id="startLabel">Begin score</span>
-            <span class="start-icon" aria-hidden="true">
-              <svg class="icon-play" viewBox="0 0 20 20" fill="currentColor" focusable="false"><path d="M5.5 3.4a.7.7 0 0 1 1.08-.59l9.1 6.6a.7.7 0 0 1 0 1.18l-9.1 6.6a.7.7 0 0 1-1.08-.59V3.4Z"/></svg>
-              <svg class="icon-pause" viewBox="0 0 20 20" fill="currentColor" focusable="false" hidden><rect x="4.5" y="3.5" width="4" height="13"/><rect x="11.5" y="3.5" width="4" height="13"/></svg>
-            </span>
-          </button>
-
-          <div class="secondary-controls" role="group" aria-label="Score navigation">
-            <button class="utility-button" id="skipBtn" type="button" aria-keyshortcuts="N" disabled>
-              <span>Skip part</span>
-              <kbd>N</kbd>
-            </button>
-            <button class="utility-button" id="resetBtn" type="button" aria-keyshortcuts="R">
-              <span>Reset</span>
-              <kbd>R</kbd>
-            </button>
-          </div>
-
-          <p class="shortcut-note"><kbd>Space</kbd> start / pause</p>
-        </div>
-      </section>
-
-      <aside class="score-panel" aria-labelledby="scoreHeading">
-        <header class="score-head">
-          <div>
-            <p class="eyebrow">Score card</p>
-            <h2 id="scoreHeading">The parts</h2>
-          </div>
-          <button class="compose-button" id="composeBtn" type="button">Compose</button>
-        </header>
-
-        <div class="preset-bar" role="group" aria-label="Choose a score">
-          <button class="preset is-active" type="button" data-preset="six-by-forty" aria-pressed="true">
-            <span class="preset-no">01</span>
-            <span class="preset-name">Six by forty</span>
-            <span class="preset-meta">6 × 40 / 20</span>
-          </button>
-          <button class="preset" type="button" data-preset="threshold" aria-pressed="false">
-            <span class="preset-no">02</span>
-            <span class="preset-name">Threshold</span>
-            <span class="preset-meta">5 × 3 / 1</span>
-          </button>
-          <button class="preset" type="button" data-preset="deep-work" aria-pressed="false">
-            <span class="preset-no">03</span>
-            <span class="preset-name">Deep work</span>
-            <span class="preset-meta">4 × 25 / 5</span>
-          </button>
-        </div>
-
-        <div class="score-scroll" id="scoreScroll">
-          <ol class="score-list" id="scoreList" aria-label="Parts in this score"></ol>
-        </div>
-
-        <footer class="score-foot">
-          <p class="total-block">
-            <span class="eyebrow">Score length</span>
-            <span class="total-time" id="totalTime">06:10</span>
-          </p>
-          <button class="sound-button" id="soundBtn" type="button" aria-pressed="false">
-            <span class="sound-pulse" aria-hidden="true"></span>
-            <span>Audio cues <span id="soundState">off</span></span>
-          </button>
-        </footer>
-      </aside>
-    </main>
-  </div>
-
-  <p class="visually-hidden" id="liveRegion" role="status" aria-live="polite" aria-atomic="true"></p>
-
-  <dialog class="compose-dialog" id="composeDialog" aria-labelledby="composeTitle" aria-describedby="composeDescription">
-    <form class="compose-form" id="composeForm" novalidate>
-      <header class="compose-head">
-        <p class="eyebrow">Set the measure</p>
-        <h2 id="composeTitle">Compose a score</h2>
-        <p id="composeDescription">Work and rest alternate for each round. Rest is omitted after the final round; prepare and cool down frame the whole score.</p>
-      </header>
-
-      <label class="name-field" for="customName">
-        <span class="field-label">Name</span>
-        <input id="customName" name="customName" type="text" maxlength="34" value="My score" autocomplete="off">
-      </label>
-
-      <div class="timing-grid">
-        <div class="duration-field">
-          <span class="field-label" id="workLabel">Work <span class="unit-hint">min / sec</span></span>
-          <div class="duration-inputs" role="group" aria-labelledby="workLabel">
-            <label><span class="visually-hidden">Work minutes</span><input id="workMinutes" name="workMinutes" type="number" min="0" max="300" inputmode="numeric" value="0" aria-label="Work minutes"></label>
-            <span class="duration-colon" aria-hidden="true">:</span>
-            <label><span class="visually-hidden">Work seconds</span><input id="workSeconds" name="workSeconds" type="number" min="0" max="59" inputmode="numeric" value="40" aria-label="Work seconds"></label>
-          </div>
-        </div>
-
-        <div class="duration-field">
-          <span class="field-label" id="restLabel">Rest <span class="unit-hint">min / sec</span></span>
-          <div class="duration-inputs" role="group" aria-labelledby="restLabel">
-            <label><span class="visually-hidden">Rest minutes</span><input id="restMinutes" name="restMinutes" type="number" min="0" max="300" inputmode="numeric" value="0" aria-label="Rest minutes"></label>
-            <span class="duration-colon" aria-hidden="true">:</span>
-            <label><span class="visually-hidden">Rest seconds</span><input id="restSeconds" name="restSeconds" type="number" min="0" max="59" inputmode="numeric" value="20" aria-label="Rest seconds"></label>
-          </div>
-        </div>
-
-        <label class="number-field" for="roundsInput">
-          <span class="field-label">Rounds</span>
-          <input id="roundsInput" name="rounds" type="number" min="1" max="30" inputmode="numeric" value="6">
-        </label>
-
-        <label class="number-field" for="prepareInput">
-          <span class="field-label">Prepare (sec)</span>
-          <input id="prepareInput" name="prepare" type="number" min="0" max="600" step="1" inputmode="numeric" value="10">
-        </label>
-
-        <label class="number-field" for="cooldownInput">
-          <span class="field-label">Cool down (sec)</span>
-          <input id="cooldownInput" name="cooldown" type="number" min="0" max="900" step="1" inputmode="numeric" value="20">
-        </label>
-      </div>
-
-      <p class="form-error" id="formError" role="alert" hidden></p>
-
-      <footer class="compose-actions">
-        <button class="dialog-cancel" id="composeCancel" type="button">Keep the current score</button>
-        <button class="dialog-submit" type="submit">Use this score</button>
-      </footer>
-    </form>
-  </dialog>
+  <nav class="style-dock" aria-label="Switch stopwatch style">
+    <a class="style-dock__button" href="index.html"><span class="style-dock__number">01</span><span>Splitline</span></a>
+    <a class="style-dock__button" href="meridian.html"><span class="style-dock__number">02</span><span>Meridian</span></a>
+    <a class="style-dock__button" href="fugue.html" aria-current="page"><span class="style-dock__number">03</span><span>Fugue</span></a>
+    <a class="style-dock__button" href="confluence.html"><span class="style-dock__number">04</span><span>Confluence</span></a>
+    <a class="style-dock__button" href="ledger.html"><span class="style-dock__number">05</span><span>Ledger</span></a>
+  </nav>
+  <div class="style-dock-spacer" aria-hidden="true"></div>
 
   <noscript>
-    <p class="noscript">Fugue needs JavaScript to run the interval score. Nothing leaves this browser.</p>
+    <p style="padding:24px;font-family:monospace;color:#10100e;background:#ece8dc">Fugue needs JavaScript to run the stopwatch and keep your notes. Nothing leaves this browser.</p>
   </noscript>
+
+  <script src="watch-shell.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

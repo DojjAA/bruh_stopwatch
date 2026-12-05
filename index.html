@@ -15,9 +15,10 @@
   <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dock.css">
   <script src="app.js" defer></script>
 </head>
-<body>
+<body data-app-name="Splitline" data-app-title="Splitline — Field Stopwatch &amp; Lap Log" data-app-slug="splitline">
   <a class="skip-link" href="#startBtn">Skip to stopwatch</a>
 
   <div class="sheet">
@@ -33,17 +34,6 @@
           <span class="brand-tagline">Field stopwatch / lap notes</span>
         </span>
       </a>
-
-      <nav class="editions-nav" aria-label="New time studies">
-        <a class="editions-link" href="studies.html">
-          <span class="editions-index" aria-hidden="true">02—05</span>
-          <span class="editions-copy">
-            <span class="editions-kicker">New studies</span>
-            <span class="editions-names">Meridian, Fugue, Confluence, Ledger</span>
-          </span>
-          <svg class="editions-arrow" viewBox="0 0 22 12" fill="none" aria-hidden="true" focusable="false"><path d="M0 6h20M15.5 1.5 20 6l-4.5 4.5" stroke="currentColor" stroke-width="1.1"/></svg>
-        </a>
-      </nav>
 
       <div class="local-clock" id="localClock" role="group" aria-label="Your local clock">
         <p class="kicker kicker--clock">Your local time</p>
@@ -213,14 +203,22 @@
       <span class="footer-brand">Splitline <span aria-hidden="true">/</span> Mk. I</span>
       <span class="footer-privacy">Local-first. No account. No tracking.</span>
       <span class="footer-controls">
-        <a class="footer-studies" href="studies.html">Four studies <span aria-hidden="true">↗</span></a>
         <span class="footer-build">Static build <span aria-hidden="true">/</span> v1.0</span>
         <button class="keys-toggle" id="keysToggle" type="button" aria-pressed="true">
           <span>Keys <span id="keysToggleText">on</span></span>
         </button>
       </span>
     </footer>
+    <div class="style-dock-spacer" aria-hidden="true"></div>
   </div>
+
+  <nav class="style-dock" aria-label="Switch stopwatch style" style="--dock-accent: #b3442a; --dock-accent-ink: #f3f0e7;">
+    <a class="style-dock__button" href="index.html" aria-current="page"><span class="style-dock__number">01</span><span>Splitline</span></a>
+    <a class="style-dock__button" href="meridian.html"><span class="style-dock__number">02</span><span>Meridian</span></a>
+    <a class="style-dock__button" href="fugue.html"><span class="style-dock__number">03</span><span>Fugue</span></a>
+    <a class="style-dock__button" href="confluence.html"><span class="style-dock__number">04</span><span>Confluence</span></a>
+    <a class="style-dock__button" href="ledger.html"><span class="style-dock__number">05</span><span>Ledger</span></a>
+  </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <p class="visually-hidden" id="liveRegion" aria-live="polite" aria-atomic="true"></p>

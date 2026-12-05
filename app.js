@@ -3,6 +3,10 @@
 
   const STORAGE_KEY = "splitline.session.v1";
   const PREFS_KEY = "splitline.prefs.v1";
+  const APP_NAME = document.body.dataset.appName || "Splitline";
+  const APP_TITLE =
+    document.body.dataset.appTitle || "Splitline — Field Stopwatch & Lap Log";
+  const APP_SLUG = document.body.dataset.appSlug || "splitline";
   const SAVE_DELAY = 500;
   const TOAST_DURATION = 3400;
   const MAX_LAP_NOTE_HEIGHT = 156;
@@ -353,11 +357,11 @@
 
   function updateDocumentTitle() {
     if (state.running) {
-      document.title = "Running · Splitline";
+      document.title = `Running · ${APP_NAME}`;
     } else if (hasProgress()) {
-      document.title = "Paused · Splitline";
+      document.title = `Paused · ${APP_NAME}`;
     } else {
-      document.title = "Splitline — Field Stopwatch & Lap Log";
+      document.title = APP_TITLE;
     }
   }
 
@@ -1031,7 +1035,7 @@
       rows.push(padded.map(csvCell).join(","));
     };
 
-    row(["SPLITLINE — RUN LOG"]);
+    row([`${APP_NAME.toUpperCase()} — RUN LOG`]);
     row([
       "Session started",
       state.sessionStartedAt !== null
@@ -1093,7 +1097,7 @@
     )}-${pad2(now.getHours())}${pad2(now.getMinutes())}`;
 
     anchor.href = url;
-    anchor.download = `splitline-${stamp}.csv`;
+    anchor.download = `${APP_SLUG}-${stamp}.csv`;
     anchor.hidden = true;
     document.body.appendChild(anchor);
     anchor.click();
@@ -1104,7 +1108,7 @@
 
   function buildPlainTextLog() {
     const started = state.sessionStartedAt;
-    const lines = ["SPLITLINE / RUN LOG"];
+    const lines = [`${APP_NAME.toUpperCase()} / RUN LOG`];
 
     if (started !== null) {
       lines.push(
